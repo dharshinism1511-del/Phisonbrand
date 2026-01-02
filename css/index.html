@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PHISON STORE</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+<style>
+/* ===== GENERAL STYLES ===== */
+bod
+y {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    background: #f4ecd8;
+    color: #5c3d2e;
+    transition: background 0.5s ease;
+}
+h1, h2, h3, h4 {
+    margin: 0;
+}
+/* ===== HEADER ===== */
+header {
+    background: #5c3d2e;
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    text-align: center;
+}
+header img {
+    vertical-align: middle;
+    margin-left: 10px;
+    width: 40px;
+    height: 40px;
+}
+header a{
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    margin-left: 20px;
+}
+/* ===== HOME SECTION ===== */
+#home {
+    padding: 60px 20px;
+    background:fixed #fff8f0;
+    color:rgb(0, 0, 0);
+    text-align: center;
+}
+#home h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+#home p {
+    font-size: 1.2rem;
+    color: #7a5c44;
+}
+/* ===== PRODUCTS ===== */
+.products {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 30px 20px;
+}
+.product {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(92, 61, 46, 0.15);
+    padding: 20px;
+    width: 180px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+.product:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(92, 61, 46, 0.25);
+}
+.product img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+.product h4 {
+    margin: 10px 0 5px;
+    font-size: 1.1rem;
+}
+.product p {
+    font-weight: bold;
+    color: #5c3d2e;
+    margin-bottom: 10px;
+}
+.product button {
+    background: linear-gradient(to right, #f4d06f, #e89e5d);
+    border: none;
+    padding: 8px 12px;
+    color: #5c3d2e;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.product button:hover {
+    background: linear-gradient(to right, #e89e5d, #f4d06f);
+}
+/* ===== CART ===== */
+.cart {
+    background: #ffffff;
+    width: 500px;
+    margin: 30px auto;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(92, 61, 46, 0.15);
+}
+.cart h2 {
+    text-align: center;
+    color: #5c3d2e;
+    margin-bottom: 15px;
+}
+.cart div {
+    margin: 10px 0;
+}
+.cart-item button {
+    padding: 3px 5px;
+    margin-left: 5px;
+    font-size: 12px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+.cart-item{
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.cart button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    font-weight: bold;
+    border-radius: 8px;
+    background: linear-gradient(to right, #e89e5d, #f4d06f);
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.cart button:hover {
+    background: linear-gradient(to right, #f4d06f, #e89e5d);
+}
+/* ===== CUSTOMER FORM ===== */
+.customer-form {
+    background: #ffffff;
+    width: 320px;
+    margin: 30px auto;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(92, 61, 46, 0.15);
+}
+.customer-form h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #5c3d2e;
+}
+.customer-form input,
+.customer-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+/* ===== CONTACT ===== */
+.contact {
+    background: #fff8f0;
+    color: #5c3d2e;
+    padding: 25px 20px;
+    text-align: center;
+}
+.contact h2 {
+    color: #e89e5d;
+    margin-bottom: 10px;
+}
+.contact a {
+    color: #5c3d2e;
+    text-decoration: none;
+}
+.contact a:hover {
+    text-decoration: underline;
+}
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    .products {
+        gap: 15px;
+    }
+    .product {
+        width: 140px;
+        padding: 15px;
+    }
+    .cart, .customer-form {
+        width: 90%;
+    }
+}
+</style>
+</head>
+<body>
+<header>
+    PHISON <img src="./deer antler.webp" alt="logo">
+    <a href="#Home">Home</a>
+    <a href="#Product">Products</a>
+       <a href="#Cart">Cart</a>
+    <a href="#Contact">Contact</a>
+</header>
+<section id="Home">
+   <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="/CARO3.jpg" class="d-block w-100" alt="..." height="400px">
+    </div>
+      <div class="carousel-item">
+      <img src="/CARO1.avif" class="d-block w-100" alt="..." height="400px">
+    </div>
+      <div class="carousel-item">
+      <img src="/CARO.avif" class="d-block w-100" alt="..." height="400px">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+</section>
+<section id="Product">
+<div class="products">
+  <div class="product" data-bg="#ffe0e0">
+    <img src="./crocs.jpeg" alt="Crocs">
+    <h3>Crocs</h3>
+    <p>₹3500</p>
+    <button onclick="addToCart('Crocs', 3500)">Add to Cart</button>
+  </div>
+  <div class="product" data-bg="#e0ffe0">
+    <img src="./suit.webp" alt="Suit">
+    <h3>Suit</h3>
+    <p>₹12800</p>
+    <button onclick="addToCart('Suit', 12800)">Add to Cart</button>
+  </div>
+  <div class="product" data-bg="#e0e0ff">
+    <img src="./brooches.webp" alt="Brooches">
+    <h3>Brooches</h3>
+    <p>₹4000</p>
+    <button onclick="addToCart('Brooches', 4000)">Add to Cart</button>
+  </div>
+  <div class="product" data-bg="#fff0e0">
+    <img src="./jacket.jpg" alt="Jacket">
+    <h3>Jacket</h3>
+    <p>₹8200</p>
+    <button onclick="addToCart('Jacket', 8200)">Add to Cart</button>
+  </div>
+  <div class="product" data-bg="#ffe0ff">
+    <img src="./perfume.webp" alt="Perfume">
+    <h3>Perfume</h3>
+    <p>₹3300</p>
+    <button onclick="addToCart('Perfume', 3300)">Add to Cart</button>
+  </div>
+  <div class="product" data-bg="#e0ffff">
+    <img src="./helmet.jpg" alt="Helmet">
+    <h3>Helmet</h3>
+    <p>₹2900</p>
+    <button onclick="addToCart('Helmet', 2900)">Add to Cart</button>
+  </div>
+</div>
+</section>
+<section id="Cart">
+<div class="cart">
+    <h2>Cart<img src="/trolly.avif" width="30px" alt="" height="30px"></h2>
+    <ol id="cartItems"></ol>
+    <h3>Total: ₹<span id="total">0</span></h3>
+    <button onclick="buyNow()">Buy Now</button>
+</div>
+</section>
+<section id="Contact">
+<div class="customer-form">
+    <h3>Customer Details</h3>
+    <input type="text" id="customerName" placeholder="Your Name">
+    <input type="email" id="customerEmail" placeholder="Your Email">
+    <input type="tel" id="customerPhone" placeholder="Your Phone">
+    <textarea id="customerAddress" placeholder="Your Address"></textarea>
+</div>
+<div class="contact">
+    <h2>Contact Us</h2>
+    <p>Email: <a href="mailto:contact@phison.com">contact@phison.com</a></p>
+    <p>Phone: <a href="tel:9894135707">+91 9894135707</a></p>
+</div>
+</section>
+<script>
+let cart = {};
+let total = 0;
+function addToCart(name, price) {
+    cart[name] ? cart[name].qty++ : cart[name] = { price, qty: 1 };
+    updateCart();
+}
+function increase(name) {
+    cart[name].qty++;
+    updateCart();
+}
+function decrease(name) {
+    cart[name].qty--;
+    if (cart[name].qty === 0) delete cart[name];
+    updateCart();
+}
+function updateCart() {
+    const cartItems = document.getElementById("cartItems");
+    cartItems.innerHTML = "";
+    total = 0;
+    for (let name in cart) {
+        let itemTotal = cart[name].price * cart[name].qty;
+        cartItems.innerHTML += `
+        <div class="cart-item">
+            <p> ${name} - ₹${cart[name].price} x ${cart[name].qty}</p>
+            <button onclick="decrease('${name}')">-</button>
+            <button onclick="increase('${name}')">+</button>
+            <button onclick="delete cart['${name}']; updateCart();">x</button>
+           <b> = ₹${itemTotal}</b>
+        </div>`;
+        total += itemTotal;
+    }
+    document.getElementById("total").innerText = total;
+}
+function buyNow() {
+    if (total === 0) { 
+        alert("Your cart is empty!"); 
+        return; 
+    }
+    let name = document.getElementById("customerName").value.trim();
+    let phone = document.getElementById("customerPhone").value.trim();
+    let address = document.getElementById("customerAddress").value.trim();
+    let email = document.getElementById("customerEmail").value.trim();
+
+    if (!name || !phone || !address || !email) {
+        alert("Please fill all your details before placing the order!");
+        return;
+    }
+    // Single confirmation for the whole order
+    let confirmOrder = confirm(`Your total is ₹${total}. Do you want to place the order?`);
+    if (!confirmOrder) {
+        // User cancelled → clear cart
+        clearCart();
+        alert("❌ Order cancelled.");
+        return;
+    }
+    // Prepare WhatsApp message
+    let msg = "New Order%0A%0A";
+    msg += `Name: ${name}%0AEmail: ${email}%0APhone: ${phone}%0AAddress: ${address}%0A%0A`;
+    for (let item in cart) {
+        msg += item + " x " + cart[item].qty + " = ₹" + (cart[item].price * cart[item].qty) + "%0A";
+    }
+    msg += "%0ATotal Amount: ₹" + total;
+    // Open WhatsApp
+    window.open("https://wa.me/919894135707?text=" + msg);
+    alert("✅ Purchase Successful!\nThank you for shopping with us ❤️");
+    clearCart();
+}
+function clearCart() {
+    cart = {};
+    total = 0;
+    document.getElementById("cartItems").innerHTML = "";
+    document.getElementById("total").innerText = total;
+    document.getElementById("customerName").value = "";
+    document.getElementById("customerEmail").value = "";
+    document.getElementById("customerPhone").value = "";
+    document.getElementById("customerAddress").value = "";
+}
+// ===== BACKGROUND CHANGE ON HOVER =====
+const products = document.querySelectorAll('.product');
+products.forEach(product => {
+    const bgColor = product.getAttribute('data-bg');
+    product.addEventListener('mouseenter', () => {
+        document.body.style.background = bgColor;
+    });
+    product.addEventListener('mouseleave', () => {
+        document.body.style.background = '#f4ecd8';
+    });
+});
+</script>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</html>>
